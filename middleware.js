@@ -61,7 +61,7 @@ export default async function middleware(req) {
       return new Response(null, {
         status: 303,
         headers: {
-          Location: new URL(req.url).pathname + new URL(req.url).search,
+          Location: new URL(req.url).href,
           'Set-Cookie': `${COOKIE}=${expected}; Path=/; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax`,
           'Cache-Control': 'no-store',
         },
